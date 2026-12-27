@@ -1,4 +1,4 @@
-﻿
+
 
 
 // ========================================
@@ -200,16 +200,16 @@ function displayWeather(data) {
         });
 
     document.getElementById("temperature").textContent =
-        `${Math.round(data.main.temp)}Â°C`;
+        `${Math.round(data.main.temp)}°C`;
 
     document.getElementById("weather-description").textContent =
         data.weather[0].description;
 
     document.getElementById("max-temperature").textContent =
-        `${Math.round(data.main.temp_max)}Â°C`;
+        `${Math.round(data.main.temp_max)}°C`;
 
     document.getElementById("min-temperature").textContent =
-        `${Math.round(data.main.temp_min)}Â°C`;
+        `${Math.round(data.main.temp_min)}°C`;
 
     document.getElementById("humidity").textContent =
         `${data.main.humidity}%`;
@@ -221,7 +221,7 @@ function displayWeather(data) {
         `${data.main.pressure} hPa`;
 
     document.getElementById("feels-like").textContent =
-        `${Math.round(data.main.feels_like)}Â°C`;
+        `${Math.round(data.main.feels_like)}°C`;
 
     const iconCode = data.weather[0].icon;
 
@@ -248,9 +248,9 @@ const savedTheme = localStorage.getItem("weatherTheme");
 
 if (savedTheme === "dark") {
     document.body.classList.add("dark-theme");
-    themeToggle.textContent = "â˜€ï¸";
+    themeToggle.textContent = "☀️";
 } else {
-    themeToggle.textContent = "ðŸŒ™";
+    themeToggle.textContent = "🌙";
 }
 
 // Toggle and save theme
@@ -260,7 +260,7 @@ themeToggle.addEventListener("click", function() {
     const darkModeEnabled =
         document.body.classList.contains("dark-theme");
 
-    themeToggle.textContent = darkModeEnabled ? "â˜€ï¸" : "ðŸŒ™";
+    themeToggle.textContent = darkModeEnabled ? "☀️" : "🌙";
 
     localStorage.setItem(
         "weatherTheme",
@@ -280,7 +280,7 @@ locationButton.addEventListener("click", function() {
     }
 
     locationButton.disabled = true;
-    locationButton.textContent = "ðŸ“ Detecting location...";
+    locationButton.textContent = "📍 Detecting location...";
 
     navigator.geolocation.getCurrentPosition(
         function(position) {
@@ -304,7 +304,7 @@ locationButton.addEventListener("click", function() {
             }
 
             locationButton.disabled = false;
-            locationButton.textContent = "ðŸ“ Use My Current Location";
+            locationButton.textContent = "📍 Use My Current Location";
         },
 
         {
@@ -354,7 +354,7 @@ async function searchWeatherByLocation(latitude, longitude) {
         hideLoading();
 
         locationButton.disabled = false;
-        locationButton.textContent = "ðŸ“ Use My Current Location";
+        locationButton.textContent = "📍 Use My Current Location";
     }
 }
 
@@ -444,4 +444,3 @@ if (clearHistoryButton) {
 displayRecentCities();
 
 console.log("Today's Weather App JavaScript loaded successfully!");
-
