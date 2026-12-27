@@ -1,4 +1,4 @@
-
+﻿
 
 
 // ========================================
@@ -9,9 +9,9 @@
 // IMPORTANT: Keep your existing real API key here.
 // Do not share your API key publicly.
 
-const API_KEY = window.API_KEY;
 
-const API_URL = "https://api.openweathermap.org/data/2.5/weather";
+
+const API_URL = "/api/weather";
 
 
 // ========================================
@@ -147,7 +147,7 @@ async function searchWeather(city) {
 
     try {
         const url =
-            `${API_URL}?q=${encodeURIComponent(city)}&appid=${API_KEY}&units=metric`;
+            `${API_URL}?city=${encodeURIComponent(city)}`;
 
         const response = await fetch(url);
         const data = await response.json();
@@ -200,16 +200,16 @@ function displayWeather(data) {
         });
 
     document.getElementById("temperature").textContent =
-        `${Math.round(data.main.temp)}°C`;
+        `${Math.round(data.main.temp)}Â°C`;
 
     document.getElementById("weather-description").textContent =
         data.weather[0].description;
 
     document.getElementById("max-temperature").textContent =
-        `${Math.round(data.main.temp_max)}°C`;
+        `${Math.round(data.main.temp_max)}Â°C`;
 
     document.getElementById("min-temperature").textContent =
-        `${Math.round(data.main.temp_min)}°C`;
+        `${Math.round(data.main.temp_min)}Â°C`;
 
     document.getElementById("humidity").textContent =
         `${data.main.humidity}%`;
@@ -221,7 +221,7 @@ function displayWeather(data) {
         `${data.main.pressure} hPa`;
 
     document.getElementById("feels-like").textContent =
-        `${Math.round(data.main.feels_like)}°C`;
+        `${Math.round(data.main.feels_like)}Â°C`;
 
     const iconCode = data.weather[0].icon;
 
@@ -248,9 +248,9 @@ const savedTheme = localStorage.getItem("weatherTheme");
 
 if (savedTheme === "dark") {
     document.body.classList.add("dark-theme");
-    themeToggle.textContent = "☀️";
+    themeToggle.textContent = "â˜€ï¸";
 } else {
-    themeToggle.textContent = "🌙";
+    themeToggle.textContent = "ðŸŒ™";
 }
 
 // Toggle and save theme
@@ -260,7 +260,7 @@ themeToggle.addEventListener("click", function() {
     const darkModeEnabled =
         document.body.classList.contains("dark-theme");
 
-    themeToggle.textContent = darkModeEnabled ? "☀️" : "🌙";
+    themeToggle.textContent = darkModeEnabled ? "â˜€ï¸" : "ðŸŒ™";
 
     localStorage.setItem(
         "weatherTheme",
@@ -280,7 +280,7 @@ locationButton.addEventListener("click", function() {
     }
 
     locationButton.disabled = true;
-    locationButton.textContent = "📍 Detecting location...";
+    locationButton.textContent = "ðŸ“ Detecting location...";
 
     navigator.geolocation.getCurrentPosition(
         function(position) {
@@ -304,7 +304,7 @@ locationButton.addEventListener("click", function() {
             }
 
             locationButton.disabled = false;
-            locationButton.textContent = "📍 Use My Current Location";
+            locationButton.textContent = "ðŸ“ Use My Current Location";
         },
 
         {
@@ -325,7 +325,7 @@ async function searchWeatherByLocation(latitude, longitude) {
 
     try {
         const url =
-            `${API_URL}?lat=${latitude}&lon=${longitude}&appid=${API_KEY}&units=metric`;
+            `${API_URL}?lat=${latitude}&lon=${longitude}`;
 
         const response = await fetch(url);
         const data = await response.json();
@@ -354,7 +354,7 @@ async function searchWeatherByLocation(latitude, longitude) {
         hideLoading();
 
         locationButton.disabled = false;
-        locationButton.textContent = "📍 Use My Current Location";
+        locationButton.textContent = "ðŸ“ Use My Current Location";
     }
 }
 
@@ -444,3 +444,4 @@ if (clearHistoryButton) {
 displayRecentCities();
 
 console.log("Today's Weather App JavaScript loaded successfully!");
+
