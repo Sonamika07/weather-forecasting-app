@@ -248,9 +248,9 @@ const savedTheme = localStorage.getItem("weatherTheme");
 
 if (savedTheme === "dark") {
     document.body.classList.add("dark-theme");
-    themeToggle.textContent = "☀️";
+    themeToggle.textContent = "\u2600\uFE0F";
 } else {
-    themeToggle.textContent = "🌙";
+    themeToggle.textContent = "\u{1F319}";
 }
 
 // Toggle and save theme
@@ -260,7 +260,7 @@ themeToggle.addEventListener("click", function() {
     const darkModeEnabled =
         document.body.classList.contains("dark-theme");
 
-    themeToggle.textContent = darkModeEnabled ? "☀️" : "🌙";
+    themeToggle.textContent = darkModeEnabled ? "\u2600\uFE0F" : "\u{1F319}";
 
     localStorage.setItem(
         "weatherTheme",
@@ -280,7 +280,7 @@ locationButton.addEventListener("click", function() {
     }
 
     locationButton.disabled = true;
-    locationButton.textContent = "📍 Detecting location...";
+    locationButton.textContent = "\u{1F4CD} Detecting location...";
 
     navigator.geolocation.getCurrentPosition(
         function(position) {
@@ -304,7 +304,7 @@ locationButton.addEventListener("click", function() {
             }
 
             locationButton.disabled = false;
-            locationButton.textContent = "📍 Use My Current Location";
+            locationButton.textContent = "\u{1F4CD} Use My Current Location";
         },
 
         {
@@ -354,7 +354,7 @@ async function searchWeatherByLocation(latitude, longitude) {
         hideLoading();
 
         locationButton.disabled = false;
-        locationButton.textContent = "📍 Use My Current Location";
+        locationButton.textContent = "\u{1F4CD} Use My Current Location";
     }
 }
 
