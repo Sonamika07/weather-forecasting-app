@@ -1,0 +1,25 @@
+
+# API keys and environment variables
+.env
+.env.*
+!.env.example
+
+# Private configuration
+config.local.js
+
+# Dependencies
+node_modules/
+
+# Build files
+dist/
+build/
+
+# Logs
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/

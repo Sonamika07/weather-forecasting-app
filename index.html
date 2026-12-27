@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Today's Weather App</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <script src="assets/js/config.local.js" defer></script>
+    <script src="assets/js/script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <a href="#" class="logo">☀ Today's Weather App</a>
+
+            <button id="theme-toggle" type="button" aria-label="Toggle theme">
+                🌙
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <p class="eyebrow">YOUR PERSONAL WEATHER DASHBOARD</p>
+
+            <h1>Know Your Weather</h1>
+
+            <p>Get real-time weather updates for any city around the world.</p>
+        </section>
+
+        <!-- Search Section -->
+        <section class="search-card">
+
+            <form id="search-form" class="search-form">
+
+                <label for="city-input">Enter city name</label>
+
+                <div class="search-box">
+
+                    <input
+                        type="text"
+                        id="city-input"
+                        placeholder="e.g. Delhi, Mumbai, London"
+                        autocomplete="off"
+                        required
+                        
+                    >
+
+                    <button type="submit" id="search-button" class="search-button">
+                        Search
+                    </button>
+
+                </div>
+
+            </form>
+
+            <button type="button" id="location-button" class="location-button">
+                📍 Use My Current Location
+            </button>
+
+        </section>
+
+        <!-- Loading Message -->
+        <div id="loading" class="loading hidden">
+            <p>⏳ Loading weather information...</p>
+        </div>
+
+        <!-- Error Message -->
+        <div id="error-message" class="error-message hidden" role="alert">
+            <p id="error-text"></p>
+        </div>
+
+        <!-- Status Message -->
+        <div id="status-message" class="status-message hidden" role="status">
+            <p id="status-text"></p>
+        </div>
+
+        <!-- Welcome Section -->
+        <section id="welcome-card" class="welcome-card">
+
+            <div class="welcome-icon">🌤️</div>
+
+            <h2>Ready to explore the weather?</h2>
+
+            <p>Search for a city to discover its current weather conditions.</p>
+
+        </section>
+
+        <!-- Weather Dashboard -->
+        <section id="weather-dashboard" class="hidden">
+
+            <div class="weather-card">
+
+                <h2 id="city-name" class="weather-city">City Name</h2>
+
+                <p id="current-date" class="current-date"></p>
+
+                <div>
+                    <img
+                        id="weather-icon"
+                        class="weather-icon"
+                        src=""
+                        alt="Weather condition"
+                    >
+                </div>
+
+                <h1 id="temperature" class="temperature">--°C</h1>
+
+                <p id="weather-description" class="weather-description">
+                    Weather description
+                </p>
+
+                <p class="temperature-range">
+                    Max: <span id="max-temperature">--°C</span>
+                    |
+                    Min: <span id="min-temperature">--°C</span>
+                </p>
+
+                <p id="weather-updated" class="weather-updated"></p>
+
+            </div>
+
+            <!-- Weather Details -->
+            <div class="details-grid">
+
+                <div class="detail-card">
+                    <h3>💧 Humidity</h3>
+                    <p id="humidity">--%</p>
+                </div>
+
+                <div class="detail-card">
+                    <h3>💨 Wind Speed</h3>
+                    <p id="wind-speed">-- km/h</p>
+                </div>
+
+                <div class="detail-card">
+                    <h3>🌡️ Pressure</h3>
+                    <p id="pressure">-- hPa</p>
+                </div>
+
+                <div class="detail-card">
+                    <h3>🤗 Feels Like</h3>
+                    <p id="feels-like">--°C</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+<!-- Recent Searches Section -->
+
+<section id="recent-card" class="recent-card hidden">
+
+    <div class="recent-header">
+        <h2>Recent Searches</h2>
+
+        <button type="button" id="clear-history">
+            Clear History
+        </button>
+    </div>
+
+    <div id="recent-cities" class="recent-cities"></div>
+
+</section>
+
+
+        <!-- About Section -->
+        <section class="about-card">
+
+            <h2>About Today's Weather App</h2>
+
+            <p>
+                Today's Weather App is a weather forecasting web application
+                developed using HTML5, CSS3, JavaScript and OpenWeatherMap API.
+                It provides weather information in a clean, responsive and
+                user-friendly dashboard.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <p>© <span id="footer-year">2026</span> Today's Weather App. All rights reserved.</p>
+
+        <p>Developed with ❤️ using HTML, CSS and JavaScript.</p>
+
+        <p>Weather data powered by OpenWeatherMap.</p>
+
+    </footer>
+
+</body>
+</html>
